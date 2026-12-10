@@ -1,0 +1,26 @@
+---
+interface Props {
+  name: string;
+  format?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  alt?: string;
+  class?: string;
+  enter?: boolean;
+  bootCritical?: boolean;
+}
+
+const { name, format = "webp", x, y, width, height, alt = '', class: className, enter, bootCritical } = Astro.props;
+---
+<img
+  class:list={['layer', className]}
+  src={`/design/${name}.${format}`}
+  style={`--x:${x};--y:${y};--width:${width}`}
+  width={width}
+  height={height}
+  alt={alt}
+  data-enter={enter ? "" : undefined}
+  data-boot-critical={bootCritical ? "" : undefined}
+/>

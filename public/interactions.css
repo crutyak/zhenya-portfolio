@@ -1,0 +1,343 @@
+html:root { scroll-behavior: auto; }
+.case-folder img { display: block; width: 100%; height: auto; pointer-events: none; }
+.case-folder { isolation: isolate; }
+
+@font-face {
+  font-family: 'Montserrat Loader';
+  src: url('assets/montserrat-latin-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.portfolio-boot { display: none; }
+.booting .portfolio-boot,
+.boot-out .portfolio-boot {
+  position: fixed;
+  inset: auto;
+  top: var(--boot-top, 0px);
+  left: var(--boot-left, 0px);
+  width: var(--boot-width, 100%);
+  height: 100vh;
+  height: var(--boot-height, 100dvh);
+  overflow: hidden;
+  box-sizing: border-box;
+  z-index: 2147483647;
+  --boot-unit: min(calc(var(--boot-width, 100vw) / 1440), calc(var(--boot-height, 100dvh) / 900));
+  display: block;
+  background: #fefeff url('design/wavy-grid.webp') center / cover no-repeat;
+}
+
+.case-window {
+  width: min(620px, calc(100vw - 32px));
+  max-height: 78dvh;
+  box-sizing: border-box;
+  padding: 0;
+  border: 2px solid #222;
+  background: #fdfcf8;
+  color: #141414;
+  font: 16px/1.5 system-ui, sans-serif;
+  box-shadow: 7px 8px 0 #1119;
+}
+.case-window::backdrop { background: #17131990; }
+.case-window-bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 4px 14px;
+  border-bottom: 2px solid #222;
+  background: #f5a8da;
+}
+.case-window-bar h2 { margin: 0; font-size: 1.1rem; }
+.case-window-bar button {
+  min-width: 38px;
+  min-height: 36px;
+  border: 1px solid #222;
+  background: #fff3fa;
+  color: #151515;
+  font: inherit;
+}
+.case-window-body { padding: .5rem 1rem 1rem; }
+.case-window-body ul { margin-block: .45rem; padding-left: 1.45rem; }
+.case-window-body li + li { margin-top: .65rem; }
+.case-window a { color: #5d1747; }
+.case-window :focus-visible { outline: 3px solid #a90061; outline-offset: 3px; }
+
+/* Both faces meet on the slanted hinge in the original illustration. */
+.laptop-lid { position: absolute; inset: 0; }
+.laptop-cover { display: none; }
+.laptop-art.is-scrubbable .laptop-base {
+  clip-path: polygon(0 59%, 100% 68%, 100% 100%, 0 100%);
+}
+.laptop-art.is-scrubbable .laptop-lid {
+  clip-path: polygon(0 0, 100% 0, 100% 68.2%, 0 59.2%);
+  transform-origin: 0 0;
+  transform: var(--lid-transform);
+  visibility: var(--lid-visibility);
+}
+.laptop-art.is-scrubbable .laptop-cover {
+  display: block;
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 73% 91%, 0 87%);
+  transform-origin: 0 0;
+  transform: var(--lid-transform);
+  visibility: var(--cover-visibility);
+}
+.laptop-art.is-closed .laptop-base { visibility: hidden; }
+.laptop-art.is-closed .laptop-cover { clip-path: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: url('design/chrome-pointer.png') 1 1, auto; }
+  a[href], button, input[type="range"] { cursor: pointer; }
+  .contact-hit:hover { outline: 2px solid #caf252; outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .boot-out .portfolio-boot { animation: boot-fade 300ms ease-out both; }
+  @keyframes boot-fade { to { opacity: 0; visibility: hidden; } }
+  @keyframes layer-enter { from { opacity: .02; transform: var(--from, translateY(16px)); } }
+
+  .fx-pending { opacity: 0; }
+  .fx-enter { animation: layer-enter var(--time, 560ms) cubic-bezier(.18,.72,.24,1) both; }
+  .about-window { transform-origin: 32% 65%; }
+  .about-window.fx-enter { animation-name: window-reveal; }
+  @keyframes window-reveal { from { opacity: .02; transform: translateY(5px) scale(.95); } }
+  .about-photo { --from: translateY(-11px) rotate(4deg); transform-origin: 84% 61%; }
+  .about-pin { transform-origin: 68% 28%; }
+  .about-photo.fx-enter { animation-delay: 90ms; }
+  .about-pin.fx-enter { animation: pin-drop 490ms 155ms cubic-bezier(.2,.7,.25,1) both; }
+  @keyframes pin-drop {
+    from { opacity: 0; transform: translateY(-13px) rotate(-11deg) scale(1.07); }
+    68% { transform: translateY(2px) rotate(3deg); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .laptop-art.is-in-view .laptop-crystal {
+    animation: crystal-float 2.8s ease-in-out infinite;
+  }
+  @keyframes crystal-float {
+    50% { translate: 0 calc(-12 * var(--u)); }
+  }
+
+  .smm-entry { --from: translateY(7px) rotate(-5deg); }
+  .ice-entry { --from: translateY(-19px) rotate(-2.2deg); transform-origin: 63% 88%; }
+  .ice-entry.fx-enter { animation: cone-settle 640ms cubic-bezier(.2,.65,.25,1) both; }
+  @keyframes cone-settle {
+    from { opacity: .02; transform: var(--from); }
+    72% { transform: translateY(3px) rotate(.6deg); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .case-folder.fx-enter { animation: none; }
+  .case-folder:focus-visible.fx-pending { opacity: 1; }
+  .case-folder.fx-enter img { animation: folder-enter 470ms 90ms cubic-bezier(.18,.72,.24,1) both; }
+  @keyframes folder-enter { from { opacity: .02; translate: 0 15px; } }
+  .case-folder img { transition: transform 165ms ease-out, filter 220ms ease-out; }
+  @media (hover: hover) and (pointer: fine) {
+    .case-folder:hover img { transform: translateY(-5px) rotate(-3deg); filter: brightness(1.15); }
+    .contact-hit { transition: translate 160ms ease-out; }
+    .contact-hit:hover { translate: 2px 0; }
+  }
+  .case-folder:active img { transform: translateY(2px) scale(.95); transition-duration: 85ms; }
+  .case-window[open] { animation: case-open 430ms cubic-bezier(.18,.72,.24,1) both; }
+  @keyframes case-open {
+    from { opacity: 0; transform: translate(var(--from-x, 0), var(--from-y, 0)) scale(.82); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-out .portfolio-boot { display: none; }
+}
+
+/* Figma positions stay on outer elements. Animated paint is kept inside. */
+.desktop-layer {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--width) * var(--u));
+  height: calc(var(--height) * var(--u));
+}
+.cascade-nav { position: relative; z-index: 4; }
+
+.hero-stage {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(1427 * var(--u));
+}
+.hero-window {
+  translate: calc(var(--window-x, 0) * var(--u)) calc(var(--window-y, 0) * var(--u));
+}
+.hero-window.is-placed { z-index: 2; }
+.hero-window.is-front { z-index: 3; }
+.window-grip {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(29 * var(--u));
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.hero-window-top .window-grip { height: calc(14 * var(--u)); }
+.is-moving .window-grip { cursor: grabbing; }
+.hero-window-top > .layer:first-child {
+  height: 100%;
+}
+
+.portfolio-letters { display: block; }
+.title-letter {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: calc(var(--letter-x) * var(--u));
+  width: calc(var(--letter-width) * var(--u));
+}
+.title-letter img, .title-letter::after, .slogan-motion img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.title-letter img { visibility: hidden; }
+.title-letter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: black;
+  mask: var(--letter-image) center / 100% 100% no-repeat;
+  translate: 0 var(--letter-rise, 0px);
+  transition: background-color 210ms ease-out, translate 230ms cubic-bezier(.2,.8,.2,1);
+}
+
+.marker-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+.marker-stroke {
+  fill: none;
+  stroke: white;
+  stroke-width: 35;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0ms 120ms;
+}
+nav a:is(:hover, :focus-visible) .marker-ring { opacity: 1; transition-duration: 0ms; }
+nav a:is(:hover, :focus-visible) .marker-stroke {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 280ms ease-out;
+}
+.cases-home-label {
+  position: absolute;
+  width: calc(173 * var(--u));
+  height: auto;
+  left: calc(27 * var(--u));
+  top: calc(30 * var(--u));
+  pointer-events: none;
+}
+
+.hero-symbols { pointer-events: none; }
+.hero-symbols img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.hero-symbols img:not([data-glyph="0"]) { visibility: hidden; }
+
+.boot-out .portfolio-boot { pointer-events: none; }
+.boot-symbols {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(786 * var(--boot-unit));
+  height: calc(511 * var(--boot-unit));
+  transform: translate(-50%, -50%);
+}
+.boot-symbols img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.boot-count {
+  position: absolute;
+  left: calc(40 * var(--boot-unit));
+  bottom: 0;
+  width: calc(680 * var(--boot-unit));
+  color: #000;
+  font: 900 calc(250 * var(--boot-unit)) / calc(270 * var(--boot-unit)) 'Montserrat Loader', Montserrat, sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a[href], button, input[type="range"], .player-hit, .player-reopen, .window-grip {
+    cursor: url('design/chrome-hand.png') 9 1, pointer;
+  }
+  .is-moving .window-grip { cursor: url('design/chrome-hand.png') 9 1, grabbing; }
+  .title-letter:hover::after { background-color: #f5a8da; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-star { rotate: var(--scroll-angle, 0deg); }
+  .slogan-motion.is-in-view img { animation: arrow-float 4s ease-in-out infinite; }
+  @keyframes arrow-float { 0%, 100% { transform: translateY(-10px); } 50% { transform: translateY(10px); } }
+  .contact-title .contact-receiver {
+    animation: telephone-swing 3.7s ease-in-out infinite;
+  }
+  @keyframes telephone-swing {
+    0%, 100% { rotate: -5deg; }
+    50% { rotate: 5deg; }
+  }
+  .hero-symbols.is-in-view img {
+    visibility: hidden;
+    animation: lettering-swap 1050ms steps(1, end) infinite;
+    animation-delay: calc(var(--glyph-index, 0) * -210ms);
+  }
+  .hero-symbols img[data-glyph="1"] { --glyph-index: 4; }
+  .hero-symbols img[data-glyph="2"] { --glyph-index: 3; }
+  .hero-symbols img[data-glyph="3"] { --glyph-index: 2; }
+  .hero-symbols img[data-glyph="4"] { --glyph-index: 1; }
+  @keyframes lettering-swap { 0% { visibility: visible; } 20%, 100% { visibility: hidden; } }
+  .booting :is(.cascade-nav, .cascade-title, .cascade-portrait, .cascade-window, .cascade-player, .cascade-detail) {
+    opacity: 0;
+    animation: none;
+  }
+  .hero-entering :is(.cascade-nav, .cascade-title, .cascade-portrait, .cascade-window, .cascade-player, .cascade-detail) {
+    animation: layer-enter 570ms cubic-bezier(.18,.72,.24,1) var(--cascade-delay, 0ms) both;
+  }
+  .cascade-portrait { --cascade-delay: 105ms; }
+  .cascade-window { --cascade-delay: 205ms; }
+  .hero-window-bottom { --cascade-delay: 285ms; }
+  .cascade-player { --cascade-delay: 245ms; }
+  .cascade-detail { --cascade-delay: 325ms; }
+  .skills-reveal.fx-enter { animation-delay: 90ms; }
+  @media (hover: hover) and (pointer: fine) {
+    .title-letter:hover { --letter-rise: -5px; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker-ring, nav a:is(:hover, :focus-visible) .marker-stroke, .title-letter::after { transition: none; }
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  nav a .marker-ring { opacity: 1; transition: none; }
+  nav a .marker-stroke, nav a:is(:hover, :focus-visible) .marker-stroke {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
+html.booting, html.booting body { overscroll-behavior: none; }
+
+.fx-pending:focus-within { opacity: 1; }
+
+/* iOS toolbars resize the visual viewport independently of the layout viewport. */
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  .boot-count { bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+  html.booting body { background: #fefeff; }
+  html.booting .canvas { visibility: hidden; }
+}

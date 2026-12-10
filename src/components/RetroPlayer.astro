@@ -1,0 +1,183 @@
+<div class="player cascade-player" data-player>
+  <div class="player-window" role="group" aria-label="Плеер GO HARD">
+    <div class="player-callout">
+      <img class="player-callout-label" src="/design/player-callout.png" width="259" height="84" alt="Включай музон" />
+      <svg class="player-callout-arrow" data-enter viewBox="0 0 114 173" aria-hidden="true">
+        <defs>
+          <mask id="player-arrow-reveal">
+            <path class="player-arrow-stroke" d="M58 4 L58 53 Q56 76 41 116 T6 168" pathLength="1" />
+            <path class="player-arrow-stroke player-arrow-head" d="M17 87 Q15 123 6 168 Q80 133 111 133" pathLength="1" />
+          </mask>
+        </defs>
+        <image href="/design/player-arrow.png" width="114" height="173" mask="url(#player-arrow-reveal)" />
+      </svg>
+    </div>
+    <img class="player-art" src="/design/player.webp" width="482" height="139" alt="" />
+    <button class="player-hit" type="button" data-action="minimize" style="--x:368;--y:1;--width:33;--height:34" aria-label="Свернуть или развернуть плеер" aria-expanded="true" aria-controls="player-body"></button>
+    <button class="player-hit" type="button" data-action="expand" style="--x:401;--y:1;--width:38;--height:34" aria-label="Увеличить или уменьшить плеер" aria-pressed="false"></button>
+    <button class="player-hit" type="button" data-action="close" style="--x:439;--y:1;--width:40;--height:34" aria-label="Закрыть плеер"></button>
+    <div id="player-body">
+      <button class="player-hit" type="button" data-action="previous" style="--x:161;--y:49;--width:46;--height:43" aria-label="Назад на 10 секунд"></button>
+      <button class="player-hit" type="button" data-action="play" style="--x:224;--y:49;--width:46;--height:43" aria-label="Воспроизвести"></button>
+      <button class="player-hit" type="button" data-action="next" style="--x:289;--y:49;--width:46;--height:43" aria-label="Вперёд на 10 секунд"></button>
+      <span class="player-progress-art" aria-hidden="true"></span>
+      <input class="player-hit player-progress" type="range" min="0" max="1000" value="0" style="--x:53;--y:89;--width:378;--height:29" aria-label="Позиция воспроизведения" />
+    </div>
+    <span class="visually-hidden" role="status"></span>
+  </div>
+  <button class="player-reopen" type="button" data-action="open" aria-label="Открыть плеер" hidden>♫</button>
+</div>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+  const player = document.querySelector<HTMLElement>('[data-player]');
+
+  if (player) {
+    const audio = document.querySelector<HTMLAudioElement>('#portfolio-audio')!;
+    const lifecycle = new AbortController();
+    document.addEventListener('astro:before-swap', () => lifecycle.abort(), { once: true });
+    const panel = player.querySelector<HTMLElement>('.player-window')!;
+    const body = player.querySelector<HTMLElement>('#player-body')!;
+    const progress = player.querySelector<HTMLInputElement>('.player-progress')!;
+    const status = player.querySelector<HTMLElement>('[role="status"]')!;
+    const button = (action: string) => player.querySelector<HTMLButtonElement>(`[data-action="${action}"]`)!;
+    const playButton = button('play');
+    let seekPosition: number | undefined;
+    let dragging = false;
+    const mediaUrl = '/assets/portfolio-track.mp3';
+    type BufferedAudio = HTMLAudioElement & { bufferedSource?: Promise<void> };
+    const persistentAudio = audio as BufferedAudio;
+    function prepareMedia(): Promise<void> {
+      if (persistentAudio.bufferedSource) return persistentAudio.bufferedSource;
+      persistentAudio.bufferedSource = (async () => {
+        try {
+          if (audio.src.startsWith('blob:')) return;
+          const response = await fetch(mediaUrl, { credentials: 'same-origin' });
+          if (!response.ok) throw new Error('Audio unavailable');
+          const blob = await response.blob();
+          if (!blob.size) throw new Error('Empty audio');
+          const wasPlaying = !audio.paused;
+          const oldTime = audio.currentTime;
+          const source = URL.createObjectURL(new Blob([blob], { type: 'audio/mpeg' }));
+          audio.src = source;
+          audio.load();
+          await new Promise<void>((resolve, reject) => {
+            if (audio.readyState >= 1) return resolve();
+            audio.addEventListener('loadedmetadata', () => resolve(), { once: true });
+            audio.addEventListener('error', () => reject(new Error('Invalid audio')), { once: true });
+          });
+          if (seekPosition !== undefined) { const target = seekPosition; seekPosition = undefined; seekTo(target); }
+          else if (oldTime) audio.currentTime = Math.min(oldTime, audio.duration);
+          if (wasPlaying) await audio.play();
+        } catch (error) {
+          // Keep the original file usable if fetching a complete copy is unavailable.
+          if (audio.src.startsWith('blob:') && audio.error) { URL.revokeObjectURL(audio.src); audio.src = mediaUrl; audio.load(); }
+          persistentAudio.bufferedSource = undefined;
+        }
+      })();
+      return persistentAudio.bufferedSource;
+    }
+    void prepareMedia();
+
+    function updateProgress(fraction: number) {
+      progress.value = String(Math.round(fraction * 1000));
+      panel.style.setProperty('--progress', `${fraction * 100}%`);
+      panel.classList.add('has-progress');
+    }
+
+    function updatePlayButton() {
+      playButton.classList.toggle('is-playing', !audio.paused);
+      playButton.setAttribute('aria-label', audio.paused ? 'Воспроизвести' : 'Пауза');
+    }
+
+    async function playTrack() {
+      try {
+        await audio.play();
+        status.textContent = '';
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === 'AbortError')) {
+          status.textContent = 'Не удалось воспроизвести трек.';
+        }
+      }
+    }
+
+    function jump(seconds: number) {
+      if (!Number.isFinite(audio.duration)) return;
+      audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + seconds));
+    }
+
+    playButton.addEventListener('click', () => {
+      if (audio.paused) void playTrack();
+      else audio.pause();
+    });
+    button('previous').addEventListener('click', () => jump(-10));
+    button('next').addEventListener('click', () => jump(10));
+    button('minimize').addEventListener('click', () => {
+      body.hidden = !body.hidden;
+      panel.classList.toggle('is-minimized', body.hidden);
+      button('minimize').setAttribute('aria-expanded', String(!body.hidden));
+    });
+    button('expand').addEventListener('click', () => {
+      const expanded = player.classList.toggle('is-expanded');
+      button('expand').setAttribute('aria-pressed', String(expanded));
+      if (expanded && body.hidden) button('minimize').click();
+    });
+    button('close').addEventListener('click', () => {
+      audio.pause();
+      panel.hidden = true;
+      button('open').hidden = false;
+      button('open').focus();
+    });
+    button('open').addEventListener('click', () => {
+      panel.hidden = false;
+      button('open').hidden = true;
+      button('minimize').focus();
+    });
+
+    function seekTo(fraction: number) {
+      updateProgress(fraction);
+      if (Number.isFinite(audio.duration)) {
+        audio.currentTime = fraction * audio.duration;
+        if (!audio.src.startsWith('blob:')) seekPosition = fraction;
+      } else seekPosition = fraction;
+    }
+
+    progress.addEventListener('input', () => seekTo(Number(progress.value) / 1000));
+    progress.addEventListener('pointerdown', event => {
+      if (event.button !== 0 && event.pointerType === 'mouse') return;
+      const { left, width } = progress.getBoundingClientRect();
+      if (!width) return;
+      event.preventDefault();
+      progress.focus({ preventScroll: true });
+      dragging = true;
+      progress.setPointerCapture(event.pointerId);
+      seekTo(Math.max(0, Math.min(1, (event.clientX - left) / width)));
+      if (audio.paused) void playTrack();
+      void prepareMedia();
+    });
+    progress.addEventListener('pointermove', event => {
+      if (!progress.hasPointerCapture(event.pointerId)) return;
+      const { left, width } = progress.getBoundingClientRect();
+      if (width) seekTo(Math.max(0, Math.min(1, (event.clientX - left) / width)));
+    });
+    progress.addEventListener('pointerup', () => { dragging = false; });
+    progress.addEventListener('pointercancel', () => { dragging = false; });
+    audio.addEventListener('loadedmetadata', () => {
+      if (seekPosition === undefined) return;
+      const fraction = seekPosition;
+      if (audio.src.startsWith('blob:')) seekPosition = undefined;
+      seekTo(fraction);
+    }, { signal: lifecycle.signal });
+    audio.addEventListener('timeupdate', () => {
+      if (!dragging && Number.isFinite(audio.duration) && seekPosition === undefined) {
+        updateProgress(audio.currentTime / audio.duration);
+      }
+    }, { signal: lifecycle.signal });
+    audio.addEventListener('play', updatePlayButton, { signal: lifecycle.signal });
+    audio.addEventListener('pause', updatePlayButton, { signal: lifecycle.signal });
+    audio.addEventListener('ended', updatePlayButton, { signal: lifecycle.signal });
+    updateProgress(Number.isFinite(audio.duration) ? audio.currentTime / audio.duration : 0);
+    updatePlayButton();
+  }
+  });
+</script>

@@ -1,0 +1,217 @@
+:root {
+  color-scheme: light;
+  background: white;
+  scroll-behavior: smooth;
+}
+
+body { margin: 0; }
+
+.canvas {
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+.frame {
+  --art-width: min(100cqw, 1920px);
+  --u: calc(var(--art-width) / 1440);
+  --grid-offset: calc((100cqw - var(--art-width)) / 2);
+  position: relative;
+  width: var(--art-width);
+  height: calc(7115 * var(--u));
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+
+/* Clip the final grid tile at the footer without clipping the side background. */
+.frame-cases { overflow-y: clip; }
+
+/* Continue the grid and footer beyond the centered desktop artwork. */
+.frame::before,
+.frame-cases::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: calc(-1 * var(--grid-offset));
+  width: 100cqw;
+  background: url('assets/grid-sharp-wide.webp') var(--grid-offset) 0 /
+    calc(2880 * var(--u)) calc(900 * var(--u)) repeat;
+}
+
+.frame::before {
+  top: 0;
+  bottom: 0;
+}
+
+.frame-cases::after {
+  top: 0;
+  height: calc(6985 * var(--u));
+  background-image: url('assets/grid-soft-wide.webp');
+}
+
+.region, .layer, .link {
+  position: absolute;
+  top: calc(var(--y, 0) * var(--u));
+  left: calc(var(--x, 0) * var(--u));
+}
+
+.region {
+  width: 100%;
+  height: calc(var(--height) * var(--u));
+}
+
+.layer, .link { width: calc(var(--width) * var(--u)); }
+
+.layer {
+  display: block;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Match the artwork coordinates in the cases page and its animated overlay. */
+.cases-symbols { height: calc(var(--height) * var(--u)); }
+
+.footer-base {
+  top: 0;
+  left: calc(-1 * var(--grid-offset));
+  width: 100cqw;
+  height: calc(130 * var(--u));
+  background: #000;
+}
+
+.link {
+  z-index: 1;
+  display: block;
+  height: calc(var(--height) * var(--u));
+}
+
+.link:focus-visible {
+  outline: 3px solid #aa006a;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.reading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre-line;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-visual {
+    animation: intro-in 700ms cubic-bezier(.2, .75, .25, 1) both;
+  }
+
+  @keyframes intro-in {
+    from { opacity: .15; transform: translateY(calc(24 * var(--u))); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  [data-case-piece] {
+    transition: opacity 480ms ease-out, transform 560ms cubic-bezier(.2, .75, .25, 1);
+  }
+
+  .case-pending {
+    opacity: 0;
+    transform: translateY(calc(18 * var(--u)));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .pm-motion {
+    pointer-events: auto;
+    transform-origin: 53% 55%;
+    transition: transform 230ms ease-out, filter 230ms ease-out;
+  }
+
+  .pm-motion:hover {
+    transform: translateY(calc(-9 * var(--u))) rotate(-5deg) scale(1.035);
+    filter: drop-shadow(0 calc(4 * var(--u)) calc(6 * var(--u)) #f5a8da94);
+  }
+}
+
+.cases-heading {
+  height: calc(var(--height) * var(--u));
+  pointer-events: auto;
+}
+
+.case-star {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.case-star.case-folder:is(:hover, :focus-visible) img {
+  filter: brightness(1.15) drop-shadow(0 0 8px #f5a8da);
+}
+
+.case-star:focus-visible.case-pending { opacity: 1; }
+
+.case-star-callout { height: calc(var(--height, 190) * var(--u)); pointer-events: none; }
+.case-star-arrow-tip {
+  position: absolute;
+  left: calc(46 * var(--u));
+  top: calc(159 * var(--u));
+  width: calc(35 * var(--u));
+  height: calc(42 * var(--u));
+  overflow: visible;
+}
+
+.floating-case-star img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-star.is-in-view,
+  .floating-case-star.is-in-view img {
+    animation: case-star-bob 4s ease-in-out infinite;
+  }
+
+  @keyframes case-star-bob {
+    0%, 100% { translate: 0 calc(-10 * var(--u)); }
+    50% { translate: 0 calc(10 * var(--u)); }
+  }
+}
+
+.all-cases-title-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #caf252;
+  mask: url('/assets/cases-all-cases-title.svg') center / 100% 100% no-repeat;
+  transition: background-color 210ms ease-out;
+}
+.all-cases-link:is(:hover, :focus-visible) .all-cases-title-art { background: #f5a8da; }
+
+.case-fact-window { width: min(760px, calc(100vw - 32px)); }
+.case-fact-window h3 { margin: .5rem 0; }
+.case-fact-window blockquote { margin: 1rem 0; border-left: 3px solid #f5a8da; padding-left: 1rem; }
+.case-fact-window cite { font-style: normal; }
+.case-fact-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+.case-fact-photos img,
+.case-olive-photo { display: block; width: 100%; height: auto; }
+.case-olive-photo { max-width: 390px; margin: 0 auto 1rem; }
+
+/* Composite artwork is split into aligned strips; fade without moving the seams. */
+@media (prefers-reduced-motion: no-preference) {
+  .case-artwork-strip { transition: opacity 650ms ease-out; }
+  .case-artwork-strip.case-pending { transform: none; }
+  [data-case-piece]:focus-visible { opacity: 1; }
+}
+

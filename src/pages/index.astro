@@ -1,0 +1,176 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Layer from '../components/Layer.astro';
+import RetroPlayer from '../components/RetroPlayer.astro';
+import { about, contacts, hello, intro, skills, tasks } from '../copy';
+import '../styles/site.css';
+const contactLetters = [[0, 247], [253, 232], [479, 229], [716, 224], [951, 229]];
+---
+<!doctype html>
+<html lang="ru" transition:animate="none">
+  <head>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Портфолио Евгении Бондаревой, SMM-менеджера и проджект-менеджера." />
+    <ClientRouter fallback="swap" />
+    <script is:inline data-astro-rerun src="/portfolio-boot.js?v=viewport4"></script>
+    <link rel="stylesheet" href="/interactions.css?v=review-11" />
+    <title>Евгения Бондарева — портфолио</title>
+    <script is:inline data-astro-rerun src="/desktop-motion.js?v=scroll3" defer></script>
+  </head>
+  <body>
+    <audio id="portfolio-audio" transition:persist="portfolio-audio" preload="none" src="/assets/portfolio-track.mp3"></audio>
+    <div class="portfolio-boot" aria-hidden="true">
+      <picture class="boot-symbols">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/design/lettering-smm.webp" />
+        <img src="/design/portfolio-signs-loop.png" alt="" width="400" height="260" />
+      </picture>
+      <span class="boot-count">0%</span>
+    </div>
+    <div class="canvas">
+      <div class="stage">
+        <div class="stage-scene">
+        <div class="stage-grid" aria-hidden="true"></div>
+      <div class="frame">
+        <header class="cascade-nav">
+          <nav aria-label="Разделы портфолио">
+            <a class="hotspot" href="/" aria-label="Главная" style="--x:85;--y:7.5;--width:227;--height:91">
+              <img class="cases-home-label" alt="" src="/design/nav-home.svg" width="173" height="23" />
+              <svg class="marker-ring" aria-hidden="true" viewBox="0 0 227 91"><defs><mask id="home-ring-0" maskUnits="userSpaceOnUse" x="0" y="0" width="227" height="91"><path class="marker-stroke" d="M89 8 C121 -7 166 4 200 30 S236 63 206 71 C169 94 118 92 64 80 C24 73 0 59 4 45 C8 20 53 5 103 6" pathLength="100" /></mask></defs><image href="/design/ring-cases.webp" width="227" height="91" mask="url(#home-ring-0)" /></svg>
+            </a>
+            <a class="hotspot" href="#contact" aria-label="контакт" style="--x:613.5;--y:1;--width:239;--height:106">
+              <Layer format="svg" name="nav-contact" x={34.5} y={41.5} width={180} height={23} />
+              <svg class="marker-ring" aria-hidden="true" viewBox="0 0 239 109"><defs><mask id="home-ring-1" maskUnits="userSpaceOnUse" x="0" y="0" width="239" height="109"><path class="marker-stroke" d="M65 15 C95 -11 167 5 213 28 C249 48 242 64 204 87 C155 116 95 111 53 98 C-8 80 -10 59 27 36 C49 23 84 19 112 18" pathLength="100" /></mask></defs><image href="/design/ring-contact.webp" width="239" height="109" mask="url(#home-ring-1)" /></svg>
+            </a>
+            <a class="hotspot" href="/cases.html" aria-label="Кейсы" style="--x:1089.5;--y:12;--width:248;--height:91">
+              <Layer format="svg" name="nav-cases" x={54} y={29} width={140} height={32} />
+              <svg class="marker-ring" aria-hidden="true" viewBox="0 0 248 91"><defs><mask id="home-ring-2" maskUnits="userSpaceOnUse" x="0" y="0" width="248" height="91"><path class="marker-stroke" d="M112 6 C150 5 205 14 232 33 C259 45 248 59 209 74 C158 95 87 89 33 77 C-3 72 1 57 11 36 C28 4 83 -2 117 6" pathLength="100" /></mask></defs><image href="/design/ring-skills.webp" width="248" height="91" mask="url(#home-ring-2)" /></svg>
+            </a>
+          </nav>
+        </header>
+        <main>
+          <section class="hero-stage" aria-labelledby="portfolio">
+            <h1 class="visually-hidden" id="portfolio">PORTFOLIO</h1>
+            <div class="portfolio-letters desktop-layer cascade-title" aria-hidden="true" style="--x:24.5;--y:160;--width:1391;--height:176"><span class="title-letter" data-letter="P" style="--letter-x:0;--letter-width:158;--letter-image:url(/design/title-letter-0.svg)"><img src="/design/title-letter-0.svg" alt=""  /></span><span class="title-letter" data-letter="O" style="--letter-x:159;--letter-width:191;--letter-image:url(/design/title-letter-1.svg)"><img src="/design/title-letter-1.svg" alt=""  /></span><span class="title-letter" data-letter="R" style="--letter-x:357;--letter-width:162;--letter-image:url(/design/title-letter-2.svg)"><img src="/design/title-letter-2.svg" alt=""  /></span><span class="title-letter" data-letter="T" style="--letter-x:510;--letter-width:155;--letter-image:url(/design/title-letter-3.svg)"><img src="/design/title-letter-3.svg" alt=""  /></span><span class="title-letter" data-letter="F" style="--letter-x:667;--letter-width:137;--letter-image:url(/design/title-letter-4.svg)"><img src="/design/title-letter-4.svg" alt=""  /></span><span class="title-letter" data-letter="O" style="--letter-x:801;--letter-width:191;--letter-image:url(/design/title-letter-5.svg)"><img src="/design/title-letter-5.svg" alt=""  /></span><span class="title-letter" data-letter="L" style="--letter-x:1000;--letter-width:133;--letter-image:url(/design/title-letter-6.svg)"><img src="/design/title-letter-6.svg" alt=""  /></span><span class="title-letter" data-letter="I" style="--letter-x:1136;--letter-width:57;--letter-image:url(/design/title-letter-7.svg)"><img src="/design/title-letter-7.svg" alt=""  /></span><span class="title-letter" data-letter="O" style="--letter-x:1201;--letter-width:190;--letter-image:url(/design/title-letter-8.svg)"><img src="/design/title-letter-8.svg" alt=""  /></span></div>
+            <div class="hero-symbols desktop-layer cascade-detail" aria-hidden="true" style="--x:991.5;--y:289;--width:350;--height:237"><img src="/design/lettering-smm.webp" alt="" data-glyph="0" /><img src="/design/pm-lettering.webp" alt="" data-glyph="1" /><img src="/design/lettering-heart.webp" alt="" data-glyph="2" /><img src="/design/lettering-hourglass.webp" alt="" data-glyph="3" /><img src="/design/lettering-star.webp" alt="" data-glyph="4" /></div>
+            <div class="desktop-layer hero-window hero-window-top cascade-window" data-window style="--x:39;--y:577;--width:478;--height:244">
+              <Layer name="intro-background" format="svg" x={0} y={0} width={478} height={244} />
+              <Layer name="intro-title" format="svg" x={15} y={13} width={275} height={83} />
+              <Layer name="intro-description" format="svg" x={15} y={107} width={420} height={116} />
+              <div class="visually-hidden"><strong>Бондарева Евгения, project manager, SMM manager</strong><p>{intro}</p></div>
+              <div class="window-grip" data-window-grip aria-hidden="true"></div>
+            </div>
+            <RetroPlayer />
+            <Layer name="hero-portrait" bootCritical class="hero-portrait cascade-portrait" x={459} y={246} width={614} height={1181} alt="Евгения Бондарева" />
+            <div class="desktop-layer hero-window hero-window-bottom cascade-window" data-window style="--x:40;--y:1140;--width:622;--height:311">
+              <Layer name="intro-background" format="svg" x={5} y={38} width={612} height={268} />
+              <Layer name="tasks-frame" format="png" x={0} y={0} width={622} height={311} />
+              <Layer name="tasks-description" format="svg" x={17} y={57} width={581} height={208} />
+              <p class="visually-hidden">{tasks}</p>
+              <div class="window-grip" data-window-grip aria-hidden="true"></div>
+            </div>
+          </section>
+          <p class="visually-hidden">ПРИДУМАЛИ. СОБРАЛИСЬ. ЗАПУСТИЛИ.</p>
+          <div class="desktop-layer slogan-motion" data-enter data-loop style="--x:7;--y:1386;--width:1433;--height:827"><img src="/design/slogan-vector.svg" alt=""  /></div>
+          <section aria-labelledby="about">
+            <h2 class="visually-hidden" id="about">/about me</h2>
+            <div class="visually-hidden">
+              <p>{hello}</p>
+              <p>{about}</p>
+            </div>
+            <Layer name="about-heading-clear" class="about-heading" enter x={29} y={2288} width={1405} height={893} />
+            <Layer enter name="about-star" class="about-star" x={1104} y={2358} width={139} height={125} />
+            <div class="desktop-layer about-window" data-enter style="--x:29;--y:2577;--width:933;--height:565">
+              <Layer name="about-background" format="svg" x={0} y={0} width={933} height={565} />
+              <Layer name="about-greeting" format="svg" x={21} y={21} width={591} height={23} />
+              <Layer name="about-description" format="svg" x={21} y={54} width={883} height={492} />
+            </div>
+            <Layer name="about-photo" class="about-photo" enter x={29} y={2288} width={1405} height={893} />
+            <Layer name="about-pin" class="about-pin" enter x={29} y={2288} width={1405} height={893} />
+          </section>
+          <section aria-labelledby="skills-title">
+            <h2 class="visually-hidden" id="skills-title">навыки</h2>
+            <div class="laptop-track" id="skills" data-laptop-track>
+              <div class="laptop-scene">
+                <div class="laptop-art" data-enter data-laptop>
+                  <Layer name="laptop" class="laptop-base" x={0} y={0} width={1311} height={1122} />
+                  <div class="laptop-lid">
+                    <Layer name="laptop" x={0} y={0} width={1311} height={1122} />
+                    <Layer name="laptop-title" x={373.5} y={161} width={715} height={139} />
+                    <Layer name="crystal" class="laptop-crystal" x={649} y={178} width={98} height={127} />
+                  </div>
+                  <Layer name="laptop-closed" class="laptop-cover" x={0} y={0} width={1311} height={1122} />
+                </div>
+              </div>
+            </div>
+            <div class="skills-list" id="skills-text">
+              {skills.map(({ id, title, body, heading, description }, index) => (
+                <div class="skill-row">
+                  <article class="skill-copy" data-enter>
+                    <h3 class="visually-hidden">{title}</h3>
+                    <p class="visually-hidden">{body}</p>
+                    <img class="skill-vector-title" src={`/design/skill-${id}-title.svg`} alt="" width={heading[0]} height={heading[1]} style={`--vector-width:${heading[0]}`} />
+                    <img class="skill-vector-body" src={`/design/skill-${id}-description.svg`} alt="" width={description[0]} height={description[1]} style={`--vector-width:${description[0]}`} />
+                  </article>
+                  {index === 0 && <Layer enter name="eyes" x={1110} y={-139} width={300} height={131} />}
+                  {index === 1 && <>
+                    <Layer enter class="skills-pin" name="steel-pin" x={-11} y={335} width={119} height={128} />
+                    <Layer enter name="asterisk" x={1181} y={52} width={139} height={126} />
+                  </>}
+                  {index === 2 && <>
+                    <a class="hotspot case-folder" data-enter data-case-window aria-haspopup="dialog" aria-controls="case-window" href="/cases.html" aria-label="Открыть кейсы" style="--x:1168;--y:-169;--width:216;--height:190">
+                      <img src="/design/pink-folder.webp" alt="" width="336" height="295" />
+                    </a>
+                  </>}
+                  {index === 4 && <>
+                    <Layer enter name="snapshot" x={1213} y={-78} width={197} height={237} />
+                  </>}
+                  {index === 5 && <Layer enter name="trends-cursor" format="png" x={1190} y={154} width={165} height={155} />}
+                </div>
+              ))}
+            </div>
+          </section>
+        </main>
+        <footer class="after-laptop">
+          <span class="anchor" id="contact" style="--y:6710"></span>
+          <h2 class="visually-hidden">Связь</h2>
+          <div class="desktop-layer contact-title" data-enter aria-hidden="true" style="--x:128;--y:6750;--width:1180;--height:258">
+            {contactLetters.map(([x, width], index) => (
+              <span class:list={['title-letter', { 'phone-letter': index === 4 }]}
+                style={`--letter-x:${x};--letter-width:${width};--letter-image:url(/design/contact-letter-${index}.svg)`}>
+                {index === 4 && <img class="contact-receiver" src="/design/contact-receiver.webp" alt="" width="185" height="1090" />}
+              </span>
+            ))}
+          </div>
+          {contacts.map(({ id, label, href, y, iconWidth, labelWidth, labelHeight, external }) => (
+            <a class="hotspot contact-link" data-enter href={href} aria-label={label}
+              target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}
+              style={`--x:126;--y:${y};--width:${200 + labelWidth};--height:140`}>
+              <span class="contact-icon" aria-hidden="true" style={`--icon-width:${iconWidth}`}>
+                <img src={`/design/contact-${id}-icon.webp`} alt="" />
+              </span>
+              <Layer format="svg" name={`contact-${id}-label`} x={200} y={(140 - labelHeight) / 2} width={labelWidth} height={labelHeight} />
+            </a>
+          ))}
+          <div class="contact-ice">
+            <Layer name="contact-ice-cream" class="ice-entry" enter x={270} y={0} width={920} height={649} />
+          </div>
+          <Layer enter format="svg" name="contact-credit" class="contact-credit" x={562.5} y={8220} width={315} height={22} alt="DEZIGN BY CRUTYAK" />
+        </footer>
+      </div>
+      </div>
+      </div>
+    </div>
+  <dialog class="case-window" id="case-window" aria-labelledby="case-window-title">
+  <header class="case-window-bar"><h2 id="case-window-title">Кейсы</h2><form method="dialog"><button autofocus aria-label="Закрыть окно">×</button></form></header>
+  <div class="case-window-body"><ul>
+  <li><a href="/cases.html#hate-agency">Hate Agency</a></li>
+  <li><a href="/cases.html#hh-ru">hh.ru</a></li>
+  <li><a href="/cases.html#vivienne-sabo">Vivienne Sabó</a></li>
+  <li><a href="/cases.html#all-cases">Все кейсы</a></li>
+</ul></div>
+</dialog></body>
+</html>
